@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarik Tambang Matematika Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen">
+            <h1>Tarik Tambang Online</h1>
+            <button id="create-game-btn">Buat Game Baru</button>
+            <div class="join-game">
+                <input type="text" id="room-code-input" placeholder="Masukkan Kode Room (5 digit)" maxlength="5">
+                <button id="join-game-btn">Gabung Game</button>
+            </div>
+            <p id="error-message" class="error-text"></p>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waiting-screen" style="display: none;">
+            <h2>Room Code:</h2>
+            <div id="room-code-wrapper" title="Klik untuk menyalin">
+                <span id="room-code-display"></span>
+                <span id="copy-tooltip">Tersalin!</span>
+            </div>
+            <p>Bagikan kode ini ke temanmu!</p>
+            <p class="spinner">Menunggu lawan bergabung...</p>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" style="display: none;">
+            <div class="game-area">
+                <div class="team red-team">
+                    <img src="red-team.png" alt="Tim Merah" class="team-img">
+                    <div id="player1-name" class="team-name">Pemain 1</div>
+                </div>
+                <div class="rope-container">
+                    <div class="rope">
+                        <div class="marker"></div>
+                    </div>
+                </div>
+                <div class="team blue-team">
+                    <img src="blue-team.png" alt="Tim Biru" class="team-img">
+                    <div id="player2-name" class="team-name">Pemain 2</div>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="game-overlay" style="display: none;">
+                <div id="winner-message"></div>
+                <button id="back-to-lobby-btn">Kembali ke Lobby</button>
+            </div>
+
+            <div class="game-controls">
+                <div class="math-problem" id="my-problem"></div>
+                <input type="number" id="my-answer" placeholder="Jawaban kamu...">
+                <button id="submit-answer-btn">Jawab!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Script Loading Method -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
